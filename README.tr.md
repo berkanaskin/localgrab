@@ -50,7 +50,7 @@ Elle yalnız Windows 11'de denendi. Otomatik testler macOS ve Linux'ta da koşuy
 
 ## Nasıl çalışıyor
 
-Eklenti, sayfa adresini `127.0.0.1:8791` üzerindeki Python sunucusuna verir. Sunucu tek dosyadır, yt-dlp dışında bağımlılığı yoktur. yt-dlp geçici bir klasörde çalışır, biten dosyayı eklenti Chrome'a teslim eder, geçici kopya silinir. Sunucuyla kimin konuşabildiği ve çerezlere ne olduğu [SECURITY.md](SECURITY.md) dosyasında (İngilizce). Bilgisayarı başkalarıyla paylaşıyorsan kullanmadan önce oku.
+Eklenti, sayfa adresini `127.0.0.1:8791` üzerindeki Python sunucusuna verir. Sunucu küçüktür, yt-dlp dışında bağımlılığı yoktur. yt-dlp geçici bir klasörde çalışır, biten dosyayı eklenti Chrome'a teslim eder, geçici kopya silinir. Sunucuyla kimin konuşabildiği ve çerezlere ne olduğu [SECURITY.md](SECURITY.md) dosyasında (İngilizce). Bilgisayarı başkalarıyla paylaşıyorsan kullanmadan önce oku.
 
 Kurulumdan sonra testler: `.venv\Scripts\python -m unittest discover -s tests` (macOS ve Linux'ta `.venv/bin/python`).
 

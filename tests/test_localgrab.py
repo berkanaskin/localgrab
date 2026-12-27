@@ -6,6 +6,7 @@ import http.client
 import http.server
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import threading
@@ -207,6 +208,25 @@ class ServerCase(unittest.TestCase):
         for bad in ("text", ["text"], [base] * 1001):
             with self.assertRaises(localgrab.BadRequest):
                 localgrab.cookie_lines(bad)
+
+    def test_a_cookie_stays_with_its_host(self):
+        code = ("import sys, run_ytdlp; from yt_dlp.cookies import YoutubeDLCookieJar as Jar\n"
+                "jar = Jar(sys.argv[1]); jar.load(ignore_discard=True, ignore_expires=True)\n"
+                "for u in sys.argv[2:]: print(jar.get_cookie_header(u) or '-')")
+        path = os.path.join(self.tmp.name, "jar.txt")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(localgrab.cookie_lines([{"domain": "a.com", "path": "/", "name": "host", "value": "1"},
+                                            {"domain": ".a.com", "path": "/", "name": "all", "value": "2"}]))
+        out = subprocess.run([sys.executable, "-c", code, path, "https://a.com/", "https://cdn.a.com/", "https://b.com/"],
+                             cwd=os.path.join(ROOT, "server"), capture_output=True, text=True, check=True).stdout.split("\n")
+        os.remove(path)
+        self.assertEqual((set(out[0].split("; ")), out[1:3]), ({"host=1", "all=2"}, ["all=2", "-"]))
+
+    def test_referer_is_what_a_browser_would_send(self):
+        page = "https://me:pw@a.com/watch?id=secret#t=5"
+        for target, wanted in (("https://a.com/v.mp4", "https://a.com/watch?id=secret"),
+                               ("https://cdn.b.com/v.mp4", "https://a.com/"), ("http://a.com/v.mp4", None)):
+            self.assertEqual(localgrab.clean_referer(page, target), wanted)
 
     def test_errors_do_not_leak_addresses(self):
         text = localgrab.short_error(["WARNING: x", "ERROR: [generic] https://a.com/v?token=secret failed"])

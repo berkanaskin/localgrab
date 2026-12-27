@@ -50,7 +50,7 @@ It has only been tried by hand on Windows 11. The automated tests also run on ma
 
 ## How it works
 
-The extension sends the page address to a Python server on `127.0.0.1:8791`. The server has one file and no dependencies besides yt-dlp. It runs yt-dlp in a temporary folder, the extension hands the finished file to Chrome, and the temporary copy is deleted. [SECURITY.md](SECURITY.md) explains who can talk to the server and what happens to cookies. Read it before you use localgrab on a computer you share with others.
+The extension sends the page address to a Python server on `127.0.0.1:8791`. The server is small and has no dependencies besides yt-dlp. It runs yt-dlp in a temporary folder, the extension hands the finished file to Chrome, and the temporary copy is deleted. [SECURITY.md](SECURITY.md) explains who can talk to the server and what happens to cookies. Read it before you use localgrab on a computer you share with others.
 
 To run the tests after installing: `.venv\Scripts\python -m unittest discover -s tests` (on macOS and Linux `.venv/bin/python`).
 

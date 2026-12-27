@@ -79,6 +79,19 @@ def clean_url(value):
     return value
 
 
+def clean_referer(value, target):
+    """What a browser would send: the full page only to its own site, just the origin to any other."""
+    if not value:
+        return None
+    page, to = urllib.parse.urlsplit(clean_url(value)), urllib.parse.urlsplit(target)
+    if page.scheme == "https" and to.scheme == "http":
+        return None
+    host = page.netloc.rpartition("@")[2]
+    if (page.scheme, host.lower()) == (to.scheme, to.netloc.rpartition("@")[2].lower()):
+        return urllib.parse.urlunsplit((page.scheme, host, page.path or "/", page.query, ""))
+    return f"{page.scheme}://{host}/"
+
+
 def clean_format(value):
     if value is None:
         return None
@@ -160,7 +173,8 @@ def ytdlp(*options, url):
     if WINDOWS and os.path.basename(python).lower() == "pythonw.exe":
         python = os.path.join(os.path.dirname(python), "python.exe")
     # --no-playlist does not stop channels or pages with several videos, the item limit does
-    return [python, "-m", "yt_dlp", "--ignore-config", "--no-playlist", "--playlist-items", "1",
+    runner = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_ytdlp.py")
+    return [python, runner, "--ignore-config", "--no-playlist", "--playlist-items", "1",
             *options, "--", clean_url(url)]
 
 
@@ -197,11 +211,12 @@ def pick_formats(info):
 # ---------------------------------------------------------------- jobs
 
 class Job:
-    def __init__(self, root, url, title, fmt, referer):
+    def __init__(self, root, url, title, fmt, referer, captured=False):
         self.id = secrets.token_hex(8)
         self.ticket = secrets.token_urlsafe(32)
         self.dir = os.path.join(root, self.id)
         self.url, self.fmt, self.referer = url, fmt, referer
+        self.captured = captured  # a stream found on a page, not the page itself
         self.title = str(title or "")[:300]
         self.state, self.percent, self.error = "queued", None, ""
         self.file, self.filename, self.size = None, "", 0
@@ -227,7 +242,7 @@ class Manager:
     def add(self, url, title=None, fmt=None, referer=None, cookies=None):
         url = clean_url(url)
         fmt = clean_format(fmt)
-        referer = clean_url(referer) if referer else None
+        referer, captured = clean_referer(referer, url), bool(referer)
         jar = cookie_lines(cookies)
         with self.lock:
             self.sweep()
@@ -236,7 +251,7 @@ class Manager:
                     return j, True
             if sum(j.state in ACTIVE for j in self.jobs.values()) >= MAX_WAITING:
                 raise BadRequest("too_many")
-            job = Job(self.root, url, title, fmt, referer)
+            job = Job(self.root, url, title, fmt, referer, captured)
             self.jobs[job.id] = job
         self.pool.submit(self.run, job, jar)
         return job, False
@@ -316,7 +331,7 @@ class Manager:
         if os.path.dirname(path) != os.path.realpath(job.dir) or not os.path.isfile(path):
             return False
         title = meta.get("title")
-        if not title or title == "media" or (job.referer and job.title):
+        if not title or title == "media" or (job.captured and job.title):
             title = job.title or title  # bare streams have no useful title of their own
         job.file, job.size = path, os.path.getsize(path)
         job.filename = safe_filename(title, meta.get("height"), os.path.splitext(path)[1])
