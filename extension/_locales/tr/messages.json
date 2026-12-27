@@ -32,6 +32,7 @@
   "error_bad_format": { "message": "Bu kalite artık yok." },
   "error_too_many": { "message": "Sırada çok fazla indirme var." },
   "error_timeout": { "message": "Site zamanında cevap vermedi." },
+  "error_login": { "message": "Bu site videoyu yalnız oturum açanlara veriyor. Videonun sayfasını aç, \"oturumumu kullan\" anahtarını aç ve yeniden dene." },
   "error_ytdlp": { "message": "Bu sayfa okunamadı." },
   "error_no_formats": { "message": "Burada ayrı kalite yok. En iyi kalite düğmesini kullan." },
   "error_other": { "message": "Bir şeyler ters gitti." }

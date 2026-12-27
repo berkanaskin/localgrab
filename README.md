@@ -6,7 +6,7 @@ A small Chrome extension that saves videos with [yt-dlp](https://github.com/yt-d
 
 <img src="docs/popup.png" width="360" alt="The localgrab popup: a download button, a quality button, two switches and a list of finished downloads">
 
-- Best quality with one click, or pick a resolution.
+- Best quality with one click, or pick a resolution. Files are mp4 whenever the site allows it.
 - Finds streams on pages where the page address does not work, if you allow it.
 - Can use your login for a site, only if you turn it on for that site.
 - Nothing leaves your computer except the requests to the site you download from. No account, no analytics, no log.
@@ -33,12 +33,13 @@ You need Chrome 123 or newer (or another Chromium browser), [Python](https://www
    It creates a Python environment in the folder, installs yt-dlp there and starts localgrab when you sign in. It does not need administrator rights.
 3. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the `extension` folder.
 
-It has only been tried by hand on Windows 11. The automated tests also run on macOS and Linux, but the installer for those two has not been tried yet. Reports are welcome.
+It has been tried by hand on Windows 11. On macOS and Linux the tests and the installer run automatically on every change, but nobody has used it there day to day yet. Reports are welcome.
 
 ## When something does not work
 
 - **A site that used to work stopped.** Run the installer again. It updates yt-dlp, which is the fix most of the time.
 - **"localgrab is not running".** Run the installer again, or start it by hand to see the message: `.venv\Scripts\python server\localgrab.py` (on macOS and Linux `.venv/bin/python server/localgrab.py`).
+- **The site asks you to sign in.** Open the page of the video, turn on "Use my login" and try again.
 - **The page has several videos.** You get the first one. Open the page of the video you want, or paste its link.
 - **Video without sound, or an error about merging.** ffmpeg is missing or not on your PATH.
 

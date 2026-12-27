@@ -32,6 +32,7 @@
   "error_bad_format": { "message": "That quality is no longer available." },
   "error_too_many": { "message": "Too many downloads are waiting." },
   "error_timeout": { "message": "The site did not answer in time." },
+  "error_login": { "message": "This site shows the video only to people who are signed in. Open the video's page, turn on \"Use my login\" and try again." },
   "error_ytdlp": { "message": "Could not read this page." },
   "error_no_formats": { "message": "No separate qualities here. Use the best quality button." },
   "error_other": { "message": "Something went wrong." }

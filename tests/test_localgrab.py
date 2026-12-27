@@ -232,6 +232,18 @@ class ServerCase(unittest.TestCase):
         text = localgrab.short_error(["WARNING: x", "ERROR: [generic] https://a.com/v?token=secret failed"])
         self.assertEqual(text, "[generic] [link] failed")
 
+    def test_a_login_wall_is_recognised(self):
+        for text in ("ERROR: [vimeo] 1: The web client only works when logged-in. Use --cookies",
+                     "ERROR: [youtube] a: Sign in to confirm your age", "ERROR: [x] 1: Private video"):
+            self.assertTrue(localgrab.wants_login([text]), text)
+        for text in ("ERROR: [generic] HTTP Error 404: Not Found", "WARNING: log in for more formats",
+                     "ERROR: Unable to download: blogging in progress"):
+            self.assertFalse(localgrab.wants_login([text]), text)
+
+    def test_sound_that_plays_everywhere_comes_first(self):
+        self.assertEqual(localgrab.format_choice("137"), "137+bestaudio[ext=m4a]/137+bestaudio/137")
+        self.assertEqual(localgrab.format_choice(None), "bestvideo*+bestaudio[ext=m4a]/bestvideo*+bestaudio/best")
+
     def test_formats_skip_drm(self):
         info = {"formats": [
             {"format_id": "1", "height": 1080, "vcodec": "avc1", "has_drm": True},

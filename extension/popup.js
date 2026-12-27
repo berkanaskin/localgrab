@@ -126,7 +126,7 @@ async function jobRow(job) {
   let status = t(`state_${job.state}`), action = null;
   if (job.state === "downloading" && job.percent !== null) status += ` ${Math.floor(job.percent)}%`;
   if (job.state === "delivered" || job.state === "done") status += job.size ? ` · ${size(job.size)}` : "";
-  if (job.state === "error" && job.error) status = job.error;
+  if (job.state === "error") status = (job.code && t(`error_${job.code}`)) || job.error || status;
   if (active) action = [t("cancel"), () => call("/cancel", { id: job.id }).then(refresh)];
   if (job.state === "done") {
     const key = `given_${job.id}`;

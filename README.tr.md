@@ -6,7 +6,7 @@ Videoları [yt-dlp](https://github.com/yt-dlp/yt-dlp) ile kaydeden küçük bir 
 
 <img src="docs/popup.tr.png" width="360" alt="localgrab penceresi: indirme düğmesi, kalite düğmesi, iki anahtar ve biten indirmelerin listesi">
 
-- Tek tıkla en iyi kalite, istersen çözünürlük seçimi.
+- Tek tıkla en iyi kalite, istersen çözünürlük seçimi. Site izin verdiği sürece dosyalar mp4 iner.
 - Sayfa adresiyle inmeyen videolarda, izin verirsen sayfadaki akışı bulur.
 - Bir sitedeki oturumunu, yalnız o site için açarsan kullanır.
 - İndirdiğin siteye giden istekler dışında bilgisayarından hiçbir şey çıkmaz. Hesap, istatistik ve kayıt yok.
@@ -33,12 +33,13 @@ Chrome 123 ya da üstü (veya başka bir Chromium tarayıcı), [Python](https://
    Klasörün içine bir Python ortamı kurar, yt-dlp'yi oraya yükler ve oturum açtığında localgrab'ı başlatır. Yönetici izni istemez.
 3. `chrome://extensions` sayfasını aç, **Geliştirici modu**nu aç, **Paketlenmemiş öğe yükle** deyip `extension` klasörünü seç.
 
-Elle yalnız Windows 11'de denendi. Otomatik testler macOS ve Linux'ta da koşuyor, ama o ikisinin kurulum betiği henüz denenmedi. Deneyen yazarsa sevinirim.
+Elle Windows 11'de denendi. macOS ve Linux'ta testler ve kurulum betiği her değişiklikte otomatik koşuyor, ama orada günlük kullanan henüz olmadı. Deneyen yazarsa sevinirim.
 
 ## Bir şey çalışmazsa
 
 - **Eskiden inen bir site artık inmiyor.** Kurulumu yeniden çalıştır. yt-dlp güncellenir, çoğu zaman sorun budur.
 - **"localgrab çalışmıyor" yazıyor.** Kurulumu yeniden çalıştır ya da mesajı görmek için elle başlat: `.venv\Scripts\python server\localgrab.py` (macOS ve Linux'ta `.venv/bin/python server/localgrab.py`).
+- **Site oturum açmanı istiyor.** Videonun sayfasını aç, "oturumumu kullan" anahtarını aç ve yeniden dene.
 - **Sayfada birden çok video var.** İlki iner. İstediğin videonun kendi sayfasını aç ya da bağlantısını yapıştır.
 - **Video sessiz ya da birleştirme hatası var.** ffmpeg kurulu değil ya da PATH içinde değil.
 

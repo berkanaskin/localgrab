@@ -31,7 +31,7 @@ import threading
 import time
 import urllib.parse
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PORT = 8791
 # Fixed by the "key" field in extension/manifest.json. Forks can add their own IDs, comma separated.
 EXTENSION_IDS = {"hakeonckjjmigfecighgmobpmjjmnjke"} | {
@@ -186,6 +186,21 @@ def short_error(lines):
     return re.sub(r"https?://\S+", "[link]", text)[:300]
 
 
+LOGIN = re.compile(r"\blog(ged)?[ -]?in\b|\bsign(ed)? in\b|--cookies\b|\bprivate video\b", re.I)
+
+
+def wants_login(lines):
+    return any(x.startswith("ERROR") and LOGIN.search(x) for x in lines)
+
+
+# AAC sound first: Opus inside an mp4 is silent in many players and editors.
+AUDIO = ("+bestaudio[ext=m4a]", "+bestaudio", "")
+
+
+def format_choice(fmt):
+    return "/".join(fmt + a for a in AUDIO) if fmt else "/".join(f"bestvideo*{a}" for a in AUDIO[:2]) + "/best"
+
+
 CODEC_ORDER = {"av01": 0, "vp09": 1, "vp9": 1, "hev1": 2, "hvc1": 2, "avc1": 3}
 
 
@@ -218,13 +233,13 @@ class Job:
         self.url, self.fmt, self.referer = url, fmt, referer
         self.captured = captured  # a stream found on a page, not the page itself
         self.title = str(title or "")[:300]
-        self.state, self.percent, self.error = "queued", None, ""
+        self.state, self.percent, self.error, self.code = "queued", None, "", ""
         self.file, self.filename, self.size = None, "", 0
         self.proc, self.created = None, time.time()
 
     def public(self):
         out = {"id": self.id, "title": self.filename or self.title or urllib.parse.urlsplit(self.url).hostname,
-               "state": self.state, "percent": self.percent, "size": self.size, "error": self.error}
+               "state": self.state, "percent": self.percent, "size": self.size, "error": self.error, "code": self.code}
         if self.state == "done":
             out["file"] = f"/file/{self.id}/{self.ticket}"
             out["filename"] = self.filename
@@ -264,8 +279,7 @@ class Manager:
 
     def command(self, job, jar_path):
         inside = job.dir.replace("%", "%%")  # yt-dlp reads these paths as templates
-        opts = ["-f", f"{job.fmt}+bestaudio/{job.fmt}" if job.fmt else "bestvideo*+bestaudio/best",
-                "--merge-output-format", "mp4/mkv", "--concurrent-fragments", "8", "--no-mtime",
+        opts = ["-f", format_choice(job.fmt), "--merge-output-format", "mp4", "--concurrent-fragments", "8", "--no-mtime",
                 "-o", os.path.join(inside, "media.%(ext)s"),
                 "--print-to-file", "after_move:%(.{title,height,filepath})j", os.path.join(inside, "meta.json"),
                 "--newline", "--progress-template", "download:@@ %(progress._percent)s"]
@@ -310,6 +324,7 @@ class Manager:
             if code == 0 and self.collect(job):
                 job.state, job.percent = "done", 100
             else:
+                job.code = "login" if not jar and wants_login(tail) else ""
                 job.state, job.error = "error", short_error(tail)
         except Exception as e:  # a broken job must never take the worker down
             if job.state != "cancelled":
@@ -406,7 +421,10 @@ def list_formats(url, cookies):
             proc.communicate()
             raise BadRequest("timeout") from None
         if proc.returncode != 0:
-            return {"ok": False, "error": "ytdlp", "detail": short_error(err.strip().splitlines())}
+            lines = err.strip().splitlines()
+            if not jar and wants_login(lines):
+                return {"ok": False, "error": "login"}
+            return {"ok": False, "error": "ytdlp", "detail": short_error(lines)}
         return {"ok": True, "formats": pick_formats(json.loads(out))}
     finally:
         if path:
