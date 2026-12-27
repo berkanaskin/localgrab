@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "localgrab",
+  "version": "1.0.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "123",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq073tUswqGPc9EnNeP6Y2/c8AOiZSb+hkFB6wMhF/VzTas2cXNHXmUO97jjyQwQFLERabkv9JbFZtwYkcBeJwan5D3BcwGSAyNbyyCmlJ9CpAhNc2Zo/TrCKTJojQSNDYOYgtNroKKbzgxIoBZ5WvOkhbSTytWj0opfRlX4ONKoJWSgOXjqILiSpviDIaJgCQIxFCqRmM5PGBD/aAU4knzIItMvOh+BKy967hhxp7hy+rfI8HyiMGhTdrHJTU8HMy+EHMIqu9IFPkjr87FO4ZJ4pYwcLoUDYmZ6zY4+eGitEsCN/KAj0IQb4VJIpBr2hnJXa5ncYoq9kSTi7PoWqTQIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "localgrab"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "contextMenus",
+    "downloads",
+    "storage",
+    "webRequest"
+  ],
+  "optional_permissions": [
+    "cookies"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ]
+}

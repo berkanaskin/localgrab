@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>localgrab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>localgrab</h1>
+    <span id="status" role="status"></span>
+  </header>
+
+  <section id="offline" hidden>
+    <h2 data-i18n="offlineTitle"></h2>
+    <p data-i18n="offlineText"></p>
+  </section>
+
+  <main id="main" hidden>
+    <p id="noffmpeg" class="note" data-i18n="noFfmpeg" hidden></p>
+
+    <section id="page" hidden>
+      <p id="page-title"></p>
+      <div class="row">
+        <button id="best" class="primary" data-i18n="best"></button>
+        <button id="more" data-i18n="more"></button>
+      </div>
+      <ul id="formats" class="chips" hidden></ul>
+      <label class="switch">
+        <span><b id="login-label"></b><small data-i18n="loginHint"></small></span>
+        <input id="login" type="checkbox" role="switch">
+      </label>
+    </section>
+
+    <section>
+      <label class="switch">
+        <span><b data-i18n="detect"></b><small data-i18n="detectHint"></small></span>
+        <input id="detect" type="checkbox" role="switch">
+      </label>
+      <ul id="streams" class="list" hidden></ul>
+    </section>
+
+    <form id="paste">
+      <input id="link" type="url" autocomplete="off" spellcheck="false" data-i18n-placeholder="paste" data-i18n-label="paste">
+      <button data-i18n="get"></button>
+    </form>
+
+    <p id="message" role="alert" hidden></p>
+
+    <section id="jobs-box" hidden>
+      <div class="row head">
+        <h2 data-i18n="jobs"></h2>
+        <button id="clear" class="quiet" data-i18n="clear" hidden></button>
+      </div>
+      <ul id="jobs" class="list"></ul>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
