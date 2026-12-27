@@ -48,6 +48,9 @@ if (-not $NoStart) {
 if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
     Write-Warning 'ffmpeg was not found. Install it (winget install Gyan.FFmpeg), then run this script again.'
 }
+if (-not (Get-Command deno -ErrorAction SilentlyContinue) -and -not (Test-Path "$HOME\.deno\bin\deno.exe")) {
+    Write-Host 'Some sites also need Deno, which was not found: winget install DenoLand.Deno'
+}
 Write-Host ''
 Write-Host 'localgrab is installed and will start when you sign in. Keep this folder where it is.'
 Write-Host 'Last step, once: open chrome://extensions, turn on Developer mode, choose "Load unpacked" and pick'

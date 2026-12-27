@@ -68,6 +68,7 @@ else
     echo "No systemd user session here. Start localgrab yourself: \"$python\" \"$server\""
 fi
 command -v ffmpeg >/dev/null || echo "ffmpeg was not found. Install it, then run this script again."
+command -v deno >/dev/null || [ -x "$HOME/.deno/bin/deno" ] || echo "Some sites also need Deno, which was not found: https://deno.com"
 echo
 echo "localgrab is installed. Keep this folder where it is."
 echo "Last step, once: open chrome://extensions, turn on Developer mode, choose \"Load unpacked\" and pick"

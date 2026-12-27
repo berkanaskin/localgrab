@@ -19,7 +19,7 @@ Your own uploads, videos with a licence that allows it, or videos you have permi
 
 You need Chrome 123 or newer (or another Chromium browser), [Python](https://www.python.org/downloads/) 3.10 or newer and [ffmpeg](https://ffmpeg.org/download.html). Some sites also need [Deno](https://deno.com).
 
-1. Download this repository and put the folder somewhere it can stay.
+1. Download "Source code (zip)" from the [latest release](https://github.com/berkanaskin/localgrab/releases/latest), unpack it and put the folder somewhere it can stay.
 2. Run the installer from inside the folder.
 
    Windows (PowerShell):
@@ -35,12 +35,15 @@ You need Chrome 123 or newer (or another Chromium browser), [Python](https://www
 
 It has been tried by hand on Windows 11. On macOS and Linux the tests and the installer run automatically on every change, but nobody has used it there day to day yet. Reports are welcome.
 
+To update later, copy the files of a newer release over the folder, run the installer again and press the reload arrow on the localgrab card in `chrome://extensions`.
+
 ## When something does not work
 
 - **A site that used to work stopped.** Run the installer again. It updates yt-dlp, which is the fix most of the time.
 - **"localgrab is not running".** Run the installer again, or start it by hand to see the message: `.venv\Scripts\python server\localgrab.py` (on macOS and Linux `.venv/bin/python server/localgrab.py`).
 - **The site asks you to sign in.** Open the page of the video, turn on "Use my login" and try again.
 - **The page has several videos.** You get the first one. Open the page of the video you want, or paste its link.
+- **One large site fails while others work.** Install [Deno](https://deno.com), then run the installer again.
 - **Video without sound, or an error about merging.** ffmpeg is missing or not on your PATH.
 
 ## Remove

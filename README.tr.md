@@ -19,7 +19,7 @@ Kendi yüklediklerin, lisansı izin verenler ya da izin aldıkların. Telif huku
 
 Chrome 123 ya da üstü (veya başka bir Chromium tarayıcı), [Python](https://www.python.org/downloads/) 3.10 ya da üstü ve [ffmpeg](https://ffmpeg.org/download.html) gerekir. Bazı siteler için [Deno](https://deno.com) da gerekir.
 
-1. Bu depoyu indir, klasörü kalıcı duracağı bir yere koy.
+1. [Son sürümden](https://github.com/berkanaskin/localgrab/releases/latest) "Source code (zip)" dosyasını indir, aç ve klasörü kalıcı duracağı bir yere koy.
 2. Klasörün içinden kurulumu çalıştır.
 
    Windows (PowerShell):
@@ -35,12 +35,15 @@ Chrome 123 ya da üstü (veya başka bir Chromium tarayıcı), [Python](https://
 
 Elle Windows 11'de denendi. macOS ve Linux'ta testler ve kurulum betiği her değişiklikte otomatik koşuyor, ama orada günlük kullanan henüz olmadı. Deneyen yazarsa sevinirim.
 
+Yeni sürüme geçerken yeni dosyaları klasörün üstüne kopyala, kurulumu yeniden çalıştır ve `chrome://extensions` sayfasında localgrab kartındaki yenile okuna bas.
+
 ## Bir şey çalışmazsa
 
 - **Eskiden inen bir site artık inmiyor.** Kurulumu yeniden çalıştır. yt-dlp güncellenir, çoğu zaman sorun budur.
 - **"localgrab çalışmıyor" yazıyor.** Kurulumu yeniden çalıştır ya da mesajı görmek için elle başlat: `.venv\Scripts\python server\localgrab.py` (macOS ve Linux'ta `.venv/bin/python server/localgrab.py`).
 - **Site oturum açmanı istiyor.** Videonun sayfasını aç, "oturumumu kullan" anahtarını aç ve yeniden dene.
 - **Sayfada birden çok video var.** İlki iner. İstediğin videonun kendi sayfasını aç ya da bağlantısını yapıştır.
+- **Büyük bir siteden inmiyor, diğerlerinden iniyor.** [Deno](https://deno.com) kur, sonra kurulumu yeniden çalıştır.
 - **Video sessiz ya da birleştirme hatası var.** ffmpeg kurulu değil ya da PATH içinde değil.
 
 ## Kaldırma
